@@ -1,0 +1,21 @@
+# Dữ liệu & artifact build (không commit — sinh lại bằng pipeline offline)
+data/raw/*
+data/processed/*
+store/faiss/*
+store/kuzu_db
+store/kuzu_db/*
+store/*.wal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Log & file tạm
+*.log
+data/processed/coverage.json
+
+# Chỉ push README.md gốc — bỏ mọi .md khác (SPEC, docs, SCHEMA…)
+*.md
+!/README.md

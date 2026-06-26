@@ -1,0 +1,25 @@
+{"q": "Doanh thu thuần của FPT năm 2023 là bao nhiêu?", "level": "single-fact", "kind": "value"}
+{"q": "Lợi nhuận sau thuế của VNM năm 2023 là bao nhiêu?", "level": "single-fact", "kind": "value"}
+{"q": "Tổng tài sản của VIC năm 2023 là bao nhiêu?", "level": "single-fact", "kind": "value"}
+{"q": "Lợi nhuận sau thuế của MWG năm 2023 là bao nhiêu?", "level": "single-fact", "kind": "value"}
+{"q": "Tổng tài sản của HPG năm 2023 là bao nhiêu?", "level": "single-fact", "kind": "value"}
+{"q": "Lợi nhuận sau thuế của HPG năm 2023 so với 2022 tăng hay giảm?", "level": "multi-year", "kind": "trend"}
+{"q": "Doanh thu thuần của FPT năm 2023 so với 2022 tăng hay giảm?", "level": "multi-year", "kind": "trend"}
+{"q": "Lợi nhuận sau thuế của VNM năm 2023 so với 2021 tăng hay giảm?", "level": "multi-year", "kind": "trend"}
+{"q": "Tổng tài sản của VIC năm 2023 so với 2022 tăng hay giảm?", "level": "multi-year", "kind": "trend"}
+{"q": "Lợi nhuận sau thuế của MSN năm 2023 so với 2022 tăng hay giảm?", "level": "multi-year", "kind": "trend"}
+{"q": "FPT và HPG, công ty nào có Lợi nhuận sau thuế cao hơn năm 2023?", "level": "cross-company", "kind": "winner"}
+{"q": "MWG và FRT, công ty nào có Doanh thu thuần cao hơn năm 2023?", "level": "cross-company", "kind": "winner"}
+{"q": "VIC và NVL, công ty nào có Tổng tài sản cao hơn năm 2023?", "level": "cross-company", "kind": "winner"}
+{"q": "VCB và ACB, công ty nào có Lợi nhuận sau thuế cao hơn năm 2023?", "level": "cross-company", "kind": "winner"}
+{"q": "HPG và HSG, công ty nào có Vốn chủ sở hữu cao hơn năm 2023?", "level": "cross-company", "kind": "winner"}
+{"q": "Công ty ngành Thép nào có Tổng tài sản lớn nhất năm 2023?", "level": "industry-filter", "kind": "winner"}
+{"q": "Công ty ngành Ngân hàng nào có Lợi nhuận sau thuế lớn nhất năm 2023?", "level": "industry-filter", "kind": "winner"}
+{"q": "Công ty ngành Bán lẻ nào có Doanh thu thuần lớn nhất năm 2023?", "level": "industry-filter", "kind": "winner"}
+{"q": "Công ty ngành Công nghệ thông tin nào có Lợi nhuận sau thuế lớn nhất năm 2023?", "level": "industry-filter", "kind": "winner"}
+{"q": "Công ty ngành Bất động sản nào có Tổng tài sản lớn nhất năm 2023?", "level": "industry-filter", "kind": "winner"}
+{"q": "Ngành nào có doanh nghiệp đạt Lợi nhuận sau thuế lớn nhất năm 2023?", "level": "multi-hop", "kind": "winner"}
+{"q": "Ngành nào có doanh nghiệp đạt Tổng tài sản lớn nhất năm 2023?", "level": "multi-hop", "kind": "winner"}
+{"q": "Ngành nào có doanh nghiệp đạt Doanh thu thuần lớn nhất năm 2023?", "level": "multi-hop", "kind": "winner"}
+{"q": "Ngành nào có doanh nghiệp đạt Vốn chủ sở hữu lớn nhất năm 2023?", "level": "multi-hop", "kind": "winner"}
+{"q": "Ngành nào có doanh nghiệp đạt Lợi nhuận trước thuế lớn nhất năm 2023?", "level": "multi-hop", "kind": "winner"}
