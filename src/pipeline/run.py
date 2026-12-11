@@ -43,7 +43,7 @@ STEPS: list[tuple[str, str]] = [
     ("metrics", "src/03_extract_metrics/extract.py"),
     ("entities", "src/04_extract_entities/extract.py"),
     ("graph", "src/05_build_graph/build.py"),
-    ("index", "src/06_build_index/build.py"),
+    ("index", "src/06_build_index/build_index.py"),
     ("audit", "src/pipeline/audit.py"),
 ]
 STEP_NAMES = [s[0] for s in STEPS]

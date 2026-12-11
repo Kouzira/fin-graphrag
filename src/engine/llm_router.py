@@ -65,7 +65,7 @@ class Decision:
 
 def count_companies(q: str) -> int:
     cand = {t for t in _RE_TICKERISH.findall(q) if t not in _TICKER_STOP}
-    cand |= {t for t in config.TICKERS if re.search(rf"\b{t}\b", q)}
+    cand |= {t for t in config.TICKERS if re.search(rf"\b{t}\b", q, re.I)}
     return len(cand)
 
 

@@ -149,7 +149,10 @@ def meta_from_path(path: Path, raw_dir: Path) -> tuple[str, str, str]:
     rel = path.relative_to(raw_dir)
     ticker = rel.parts[0]
     year = rel.parts[1] if len(rel.parts) > 1 else ""
-    report_type = "consolidated" if "hopnhat" in fold(str(rel)) else "parent"
+    # Bỏ MỌI ký tự không chữ-số (sau khi fold dấu) để khớp cả 'hop-nhat'/'hop nhat'
+    # (tên thật: bao-cao-tai-chinh-hop-nhat..., BCTC HOP NHAT...) chứ không chỉ 'hopnhat' liền.
+    flat = re.sub(r"[^a-z0-9]", "", fold(str(rel)))
+    report_type = "consolidated" if "hopnhat" in flat else "parent"
     return ticker, year, report_type
 
 

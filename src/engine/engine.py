@@ -67,7 +67,7 @@ _QUANT = ["doanh thu", "lợi nhuận", "tài sản", "nợ", "vốn", "eps", "b
 
 
 def detect_tickers(q: str) -> list[str]:
-    found = [t for t in config.TICKERS if re.search(rf"\b{t}\b", q)]
+    found = [t for t in config.TICKERS if re.search(rf"\b{t}\b", q, re.I)]
     return found
 
 
@@ -279,24 +279,32 @@ def ask(question: str, verbose: bool = False) -> str:
     subs = decompose(question)
 
     # Đường tắt ĐỊNH LƯỢNG: trả lời chính xác từ graph, bỏ qua LLM (tránh chép sai số).
-    quant = deterministic_quant_answer(question, subs, hr.graph)
-    if quant is not None:
-        if verbose:
-            print("[deterministic-quant: trả thẳng từ graph, không LLM]")
-        return quant
+    # CHỈ cho câu THUẦN số — câu mang ý định ĐỊNH TÍNH (vì sao/chính sách/rủi ro…) phải đi
+    # tiếp xuống retrieve+synthesize, không trả con số trần.
+    if not any(k in question.lower() for k in _QUAL):
+        quant = deterministic_quant_answer(question, subs, hr.graph)
+        if quant is not None:
+            if verbose:
+                print("[deterministic-quant: trả thẳng từ graph, không LLM]")
+            return quant
 
     contexts: list[str] = []
+    seen: set[str] = set()
     hops = 0
     # retrieve → grade → (reformulate loop)
     while True:
+        added = 0
         for s in subs:
-            contexts += hr.retrieve(s["q"], route=s["route"], ticker=s["ticker"], year=s["year"])
+            for c in hr.retrieve(s["q"], route=s["route"], ticker=s["ticker"], year=s["year"]):
+                if c not in seen:                 # khử trùng lặp context giữa các hop
+                    seen.add(c); contexts.append(c); added += 1
         # Tầng B: context to / đã lặp → escalate synthesize sang heavy nếu có
         esc, why = llm_router.should_escalate(
             n_subq=len(subs), context_chars=sum(map(len, contexts)), hops=hops)
         if esc and decision.tier != "heavy":
             backend = llm_router._resolve(True, decision.score, decision.reasons + [why]).backend
-        if grade(contexts) or hops >= config.MAX_HOPS:
+        # Dừng khi: đủ context | hết hop | vòng reformulate KHÔNG thêm gì mới (subs lặp lại).
+        if grade(contexts) or hops >= config.MAX_HOPS or added == 0:
             break
         hops += 1
         subs = [{"q": question, "ticker": None, "year": detect_year(question), "route": "both"}]

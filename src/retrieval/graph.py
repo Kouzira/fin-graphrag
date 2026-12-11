@@ -18,7 +18,9 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import config  # noqa: E402
 
-_FORBIDDEN = re.compile(r"\b(CREATE|MERGE|DELETE|SET|REMOVE|DROP|COPY|ALTER|DETACH)\b", re.I)
+_FORBIDDEN = re.compile(
+    r"\b(CREATE|MERGE|DELETE|SET|REMOVE|DROP|COPY|ALTER|DETACH"
+    r"|LOAD|CALL|ATTACH|USE|EXPORT|IMPORT|INSTALL)\b", re.I)
 _CODE_FENCE = re.compile(r"```(?:cypher)?\s*(.*?)```", re.S | re.I)
 _CYPHER_START = re.compile(r"\b(MATCH|OPTIONAL\s+MATCH|WITH|RETURN|UNWIND)\b", re.I)
 
